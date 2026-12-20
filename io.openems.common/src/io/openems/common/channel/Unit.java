@@ -454,6 +454,33 @@ public enum Unit {
 	 */
 	KILOBYTE("kB"),
 
+	// ##########
+	// Length
+	// ##########
+
+	/**
+	 * Unit of Length [mm].
+	 */
+	MILLIMETRE("mm"),
+
+	// ##########
+	// Speed
+	// ##########
+
+	/**
+	 * Unit of Speed [km/h].
+	 */
+	KILOMETERS_PER_HOUR("km/h"),
+
+	// ##########
+	// Radiation
+	// ##########
+
+	/**
+	 * Unit of Radiation [W/m²].
+	 */
+	WATT_PER_SQUAREMETER("W/m²"),
+
 	;
 
 	/**
@@ -550,7 +577,8 @@ public enum Unit {
 				MIKROSIEMENS_PER_CENTIMETRE, PERCENT_VN, PROMILLE_VN, PERCENT_PN, PROMILLE_PN, PERCENT_PN_PER_SECOND,
 				PROMILLE_PN_PER_SECOND, PERCENT_PER_HERTZ, PROMILLE_PER_HERTZ, PERCENT_LN_PER_SECOND,
 				PROMILLE_LN_PER_SECOND, QMAX_PER_PERCENT_VN, QMAX_PER_DECIPERCENT_VN, QMAX_PER_PERCENT_PN,
-				QMAX_PER_DECIPERCENT_PN, PERCENT_PN_PER_MINUTE, PROMILLE_PN_PER_MINUTE, BYTE, KILOBYTE -> //
+				QMAX_PER_DECIPERCENT_PN, PERCENT_PN_PER_MINUTE, PROMILLE_PN_PER_MINUTE, BYTE, KILOBYTE, MILLIMETRE,
+				KILOMETERS_PER_HOUR, WATT_PER_SQUAREMETER -> //
 			value + " " + this.symbol;
 
 		case ON_OFF -> //

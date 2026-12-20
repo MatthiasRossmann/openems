@@ -1,0 +1,35 @@
+Bundle-Name: OpenEMS Edge Controller Api OPC UA
+Bundle-Vendor: OpenEMS Association e.V.
+Bundle-License: https://opensource.org/licenses/EPL-2.0
+Bundle-Version: 1.0.0.${tstamp}
+
+-buildpath: \
+	${buildpath},\
+	bcpkix,\
+	bcprov,\
+	io.openems.common,\
+	io.openems.edge.common,\
+	io.openems.edge.controller.api,\
+	io.openems.edge.controller.api.common,\
+	org.eclipse.milo.sdk-core,\
+	org.eclipse.milo.sdk-server,\
+	org.eclipse.milo.stack-core,\
+	org.eclipse.milo.stack-server
+
+-testpath: \
+	${testpath},\
+	com.sun.activation.jakarta.activation,\
+	com.sun.istack.commons-runtime,\
+	io.netty.buffer,\
+	io.netty.codec,\
+	io.netty.codec-http,\
+	io.netty.common,\
+	io.netty.handler,\
+	io.netty.resolver,\
+	io.netty.transport,\
+	io.netty.transport-native-unix-common,\
+	io.openems.edge.ess.api,\
+	jakarta.xml.bind-api,\
+	org.eclipse.milo.bsd-core,\
+	org.eclipse.milo.bsd-generator,\
+	org.glassfish.jaxb.runtime

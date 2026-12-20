@@ -1,0 +1,103 @@
+[[_api_opcua]]
+= API OPC UA
+
+Provides an OPC UA server interface (based on Eclipse Milo) for OpenEMS Edge channels.
+External SCADA systems, PLCs, and OPC UA clients can browse enabled components, read channel values, subscribe to changes, and write writable channels with role-based access control.
+
+https://github.com/OpenEMS/openems/tree/develop/io.openems.edge.controller.api.opcua[Source Code icon:github[]]
+
+== Overview
+
+The OPC UA API Controller exposes OpenEMS Edge components and channels under the `OpenEMS` folder in the OPC UA address space:
+
+* **Dynamic Address Space**: Synchronizes enabled components and channels automatically on `CONFIG_UPDATE` and `CHANNEL_UPDATE` events.
+* **Authentication & Authorization**: Authenticates clients with username/password via OpenEMS `UserService` (anonymous access is rejected) and enforces `minReadRole` and `minWriteRole`.
+* **Cycle-Safe Writes**: Routes writes to `WriteChannel`s through OpenEMS `ApiWorker` with configurable `apiTimeout`.
+* **Secure by Default**: Exposes only `Basic256Sha256` with `SignAndEncrypt` unless `allowUnencryptedEndpoint` is explicitly enabled.
+
+== Components
+
+[[_component_controller_api_opcua]]
+=== Controller.Api.OpcUa
+
+.Description
+Starts an embedded OPC UA server exposing OpenEMS Edge channels.
+
+.Factory-PID
+`Controller.Api.OpcUa`
+
+.Service Binding
+Implements:
+
+* `io.openems.edge.controller.api.opcua.OpcUaApi`
+* `io.openems.edge.controller.api.Controller`
+* `io.openems.edge.common.component.OpenemsComponent`
+* `org.osgi.service.event.EventHandler`
+
+.Configuration Parameters
+
+[cols="1,3,1,1"]
+|===
+| Parameter | Description | Type | Default
+
+| `id` | Unique component identifier | String | `ctrlApiOpcUa0`
+| `alias` | Human-readable component name | String | (component-id)
+| `enabled` | Enable/disable the controller | Boolean | `true`
+| `port` | TCP port on which the OPC UA server listens | Integer | `4840`
+| `hostname` | Advertised hostname or IP address for OPC UA endpoint discovery | String | `localhost`
+| `allowUnencryptedEndpoint` | Expose an additional unencrypted `SecurityPolicy.None` endpoint | Boolean | `false`
+| `keystorePassword` | Password for the PKCS12 server keystore (`server.pfx`) | String (Password) | `changeit`
+| `apiTimeout` | Timeout in seconds for channel writes via `ApiWorker` (`0` disables timeout) | Integer | `60`
+| `minReadRole` | Minimum OpenEMS `Role` required to read channel values | Role | `GUEST`
+| `minWriteRole` | Minimum OpenEMS `Role` required to write channel values | Role | `OWNER`
+|===
+
+== Address Space
+
+All enabled OpenEMS components are organized under the standard `Objects` folder:
+
+[source]
+----
+Objects
+└── OpenEMS
+    └── <Component-ID>
+        └── <Channel-ID>
+----
+
+Each variable node uses the string NodeId `<Component-ID>/<Channel-ID>` in the `urn:openems:opcua:server` namespace.
+Read-only channels expose `CurrentRead`; writable channels (`WriteChannel`) expose `CurrentRead` and `CurrentWrite`.
+
+== Security & Certificates
+
+* By default, the server only exposes `SecurityPolicy.Basic256Sha256` with `MessageSecurityMode.SignAndEncrypt`.
+* Setting `allowUnencryptedEndpoint` to `true` additionally exposes `SecurityPolicy.None` without transport encryption. Keep this disabled in production because credentials and values are transmitted without encryption.
+* On first start, a self-signed 2048-bit RSA certificate is generated and stored as a PKCS12 keystore at `${felix.cm.dir}/opcua-security/server.pfx` (or `security/server.pfx` if `felix.cm.dir` is unset).
+* Subject Alternative Names include `localhost`, `127.0.0.1`, and the configured `hostname`.
+* Always configure a custom `keystorePassword` in production; using the default `changeit` logs a warning.
+* Only username/password authentication (`UserNameIdentityToken`) via OpenEMS `UserService` is accepted. Anonymous tokens are rejected.
+
+== Write Handling & `apiTimeout`
+
+OPC UA writes do not mutate device channels directly.
+Instead, `OpenEmsNamespace` validates that the target channel is a `WriteChannel`, checks `minWriteRole`, converts the incoming OPC UA value via `TypeUtils.getAsType(...)` (returning `Bad_TypeMismatch` on invalid types), and enqueues the value in `ApiWorker`.
+
+On each scheduler cycle, `Controller#run()` executes `ApiWorker#run()` to apply pending writes until `apiTimeout` seconds elapse without an update (or indefinitely when `apiTimeout` is `0`).
+Active writes are logged to the `API_WORKER_LOG` channel.
+
+== Configuration Example
+
+[source,json]
+----
+{
+  "id": "ctrlApiOpcUa0",
+  "alias": "OPC UA Server",
+  "enabled": true,
+  "port": 4840,
+  "hostname": "edge.example.local",
+  "allowUnencryptedEndpoint": false,
+  "keystorePassword": "<strong-password>",
+  "apiTimeout": 60,
+  "minReadRole": "GUEST",
+  "minWriteRole": "OWNER"
+}
+----

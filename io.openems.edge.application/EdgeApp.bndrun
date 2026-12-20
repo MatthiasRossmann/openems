@@ -68,6 +68,7 @@
 	bnd.identity;id='io.openems.edge.controller.api.common',\
 	bnd.identity;id='io.openems.edge.controller.api.modbus',\
 	bnd.identity;id='io.openems.edge.controller.api.mqtt',\
+	bnd.identity;id='io.openems.edge.controller.api.opcua',\
 	bnd.identity;id='io.openems.edge.controller.api.rest',\
 	bnd.identity;id='io.openems.edge.controller.api.websocket',\
 	bnd.identity;id='io.openems.edge.controller.asymmetric.balancingcosphi',\
@@ -255,7 +256,16 @@
 	com.squareup.okhttp3;version='[5.5.1,5.5.2)',\
 	com.squareup.okhttp3.logging;version='[5.5.1,5.5.2)',\
 	com.squareup.okio;version='[3.18.2,3.18.3)',\
+	com.sun.activation.jakarta.activation;version='[1.2.2,1.2.3)',\
 	com.sun.jna;version='[5.19.1,5.19.2)',\
+	io.netty.buffer;version='[4.1.115,4.1.116)',\
+	io.netty.codec;version='[4.1.115,4.1.116)',\
+	io.netty.codec-http;version='[4.1.115,4.1.116)',\
+	io.netty.common;version='[4.1.115,4.1.116)',\
+	io.netty.handler;version='[4.1.115,4.1.116)',\
+	io.netty.resolver;version='[4.1.115,4.1.116)',\
+	io.netty.transport;version='[4.1.115,4.1.116)',\
+	io.netty.transport-native-unix-common;version='[4.1.115,4.1.116)',\
 	io.openems.common;version=snapshot,\
 	io.openems.common.bridge.http;version=snapshot,\
 	io.openems.common.tariff.api;version=snapshot,\
@@ -290,6 +300,7 @@
 	io.openems.edge.controller.api.common;version=snapshot,\
 	io.openems.edge.controller.api.modbus;version=snapshot,\
 	io.openems.edge.controller.api.mqtt;version=snapshot,\
+	io.openems.edge.controller.api.opcua;version=snapshot,\
 	io.openems.edge.controller.api.rest;version=snapshot,\
 	io.openems.edge.controller.api.websocket;version=snapshot,\
 	io.openems.edge.controller.asymmetric.balancingcosphi;version=snapshot,\
@@ -489,7 +500,6 @@
 	io.openems.wrapper.influxdb-flux-dsl;version=snapshot,\
 	io.openems.wrapper.io.reactivex.rxjava3.rxjava;version=snapshot,\
 	io.openems.wrapper.javaluator;version=snapshot,\
-	io.openems.wrapper.javax.activation;version=snapshot,\
 	io.openems.wrapper.jenetics;version=snapshot,\
 	io.openems.wrapper.kotlinx-coroutines-core-jvm;version=snapshot,\
 	io.openems.wrapper.olcut;version=snapshot,\
@@ -502,6 +512,8 @@
 	io.openems.wrapper.sdnotify;version=snapshot,\
 	io.openems.wrapper.tribuo;version=snapshot,\
 	io.reactivex.rxjava3.rxjava;version='[3.1.12,3.1.13)',\
+	jakarta.xml.bind-api;version='[2.3.3,2.3.4)',\
+	javax.activation-api;version='[1.2.0,1.2.1)',\
 	javax.jmdns;version='[3.6.5,3.6.6)',\
 	org.apache.commons.collections;version='[3.2.2,3.2.3)',\
 	org.apache.commons.commons-beanutils;version='[1.9.4,1.9.5)',\
@@ -523,6 +535,10 @@
 	org.apache.felix.scr;version='[2.3.0,2.3.1)';startlevel=10,\
 	org.apache.felix.webconsole;version='[5.1.0,5.1.1)',\
 	org.apache.felix.webconsole.plugins.ds;version='[2.3.0,2.3.1)',\
+	org.eclipse.milo.sdk-core;version='[0.6.14,0.6.15)',\
+	org.eclipse.milo.sdk-server;version='[0.6.14,0.6.15)',\
+	org.eclipse.milo.stack-core;version='[0.6.14,0.6.15)',\
+	org.eclipse.milo.stack-server;version='[0.6.14,0.6.15)',\
 	org.eclipse.paho.client.mqttv3;version='[1.2.5,1.2.6)',\
 	org.eclipse.paho.mqttv5.client;version='[1.2.5,1.2.6)',\
 	org.jetbrains.kotlin.osgi-bundle;version='[2.4.21,2.4.22)',\
